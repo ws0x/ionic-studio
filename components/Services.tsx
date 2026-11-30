@@ -1,13 +1,12 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
-import Link from "next/link";
 import type { Service } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 
 export function Services({ services }: { services: Service[] }) {
-  const { t, locale, href } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <section id="services" className="bg-paper py-24 md:py-36">
@@ -43,13 +42,6 @@ export function Services({ services }: { services: Service[] }) {
               <p className="mt-2 text-sm leading-relaxed text-platinum transition-colors duration-500 group-hover:text-paper/65">
                 {s.desc[locale]}
               </p>
-
-              {s.slug && s.guideAvailable && (
-                <Link className="mt-3 inline-flex min-h-11 items-center self-start text-sm font-semibold text-ink underline underline-offset-4 group-hover:text-paper"
-                  href={href(`/services/${s.slug}`)}>
-                  {locale === "ar" ? `دليل ${s.title.ar}` : `${s.title.en} guide`}
-                </Link>
-              )}
             </Reveal>
           ))}
         </div>

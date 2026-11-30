@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { localizedPath, type Locale } from "@/lib/locales";
+import { titleCaseEnglish } from "@/lib/title-case";
 export type { Locale } from "@/lib/locales";
 
 type Dict = Record<string, { ar: string; en: string }>;
@@ -140,8 +141,8 @@ type Ctx = {
 const LocaleContext = createContext<Ctx | null>(null);
 
 export function LocaleProvider({ children, locale = "en" }: { children: ReactNode; locale?: Locale }) {
-  const t = useCallback((key: DictKey) => dict[key][locale], [locale]);
-  const tx = useCallback((pair: { ar: string; en: string }) => pair[locale], [locale]);
+  const t = useCallback((key: DictKey) => (locale === "en" ? titleCaseEnglish(dict[key].en) : dict[key][locale]), [locale]);
+  const tx = useCallback((pair: { ar: string; en: string }) => (locale === "en" ? titleCaseEnglish(pair.en) : pair.ar), [locale]);
   const href = useCallback((path: string) => localizedPath(path, locale), [locale]);
 
   return (

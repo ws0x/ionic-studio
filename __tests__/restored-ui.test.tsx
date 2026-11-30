@@ -68,10 +68,10 @@ describe("restored (original) UI fed by the Keystatic content", () => {
     expect(video?.muted).toBe(true);
   });
 
-  it("English copy keeps its original sentence case (no global capitalize)", () => {
+  it("English headings render in Title Case without a global CSS capitalize", () => {
     const { container } = wrap(<Hero />);
     expect(container.querySelector(".capitalize")).toBeNull();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("We turn spaces into masterpieces");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("We Turn Spaces Into Masterpieces");
   });
 
   it("Nav lists Founders and no Team / Careers / Track / Simulate", () => {

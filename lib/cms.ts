@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { hasServiceGuide } from "@/lib/service-guides";
+import { titleCaseEnglish } from "@/lib/title-case";
 import type {
   Founder,
   Project,
@@ -58,7 +59,7 @@ export function resolveAsset(
 
 const bi = (v: unknown) => {
   const o = (v ?? {}) as { ar?: string; en?: string };
-  return { ar: o.ar ?? "", en: o.en ?? "" };
+  return { ar: o.ar ?? "", en: titleCaseEnglish(o.en ?? "") };
 };
 const biList = (v: unknown) => (Array.isArray(v) ? v.map(bi) : []);
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { waLink } from "@/lib/site";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import type { SiteVideo } from "@/lib/content";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 export function Hero({ video }: { video?: SiteVideo }) {
   const { t, href, locale } = useLocale();
@@ -14,7 +15,7 @@ export function Hero({ video }: { video?: SiteVideo }) {
   return (
     <section
       id="top"
-      className="grain relative flex min-h-svh items-end overflow-hidden bg-ink pb-24 pt-28 sm:pt-32"
+      className="grain relative flex min-h-svh items-center overflow-hidden bg-ink pb-16 pt-24 sm:pb-20 sm:pt-28"
     >
       {/* Background: brand film from the CMS, otherwise the original still */}
       <Image
@@ -79,7 +80,7 @@ export function Hero({ video }: { video?: SiteVideo }) {
         {/* Scroll indicator */}
         <div aria-hidden="true" className="absolute bottom-0 end-8 hidden flex-col items-center gap-3 pb-8 opacity-40 lg:flex">
           <span className="text-[10px] uppercase tracking-[0.25em] text-paper" style={{ writingMode: "vertical-rl" }}>
-            {locale === "ar" ? "تمرير" : "Scroll"}
+            {locale === "ar" ? "تمرير" : titleCaseEnglish("Scroll")}
           </span>
           <span className="h-12 w-px bg-paper/60" />
         </div>

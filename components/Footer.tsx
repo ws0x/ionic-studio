@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { Logo } from "@/components/Logo";
+import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { site, waLink } from "@/lib/site";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 const nav = [
   { href: "/",             key: "nav.home" },
@@ -42,7 +44,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           {/* Brand */}
           <div>
-            <Link href={href("/")} aria-label={locale === "ar" ? "الرئيسية" : "Home"} className="group inline-flex min-h-11 items-center gap-3 cursor-pointer">
+            <Link href={href("/")} aria-label={locale === "ar" ? "الرئيسية" : titleCaseEnglish("Home")} className="group inline-flex min-h-11 items-center gap-3 cursor-pointer">
               <Logo className="h-9" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-paper/50">
@@ -62,7 +64,7 @@ export function Footer() {
 
           {/* Links */}
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "روابط الموقع" : "Navigation"}</p>
+            <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "روابط الموقع" : titleCaseEnglish("Navigation")}</p>
             <ul>
               {nav.map((l) => (
                 <li key={l.href}>
@@ -76,22 +78,26 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "تواصل معنا" : "Contact"}</p>
-            <a href={`tel:${site.phone1Tel}`}
+            <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "تواصل معنا" : titleCaseEnglish("Contact")}</p>
+            <a href={`tel:${site.phone1Tel}`} aria-label={locale === "ar" ? `اتصل بنا ${site.phone1}` : `Call ${site.phone1}`}
               className="flex min-h-11 items-center text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
-              <span className="me-1 text-paper/55">{locale === "ar" ? "اتصال: " : "Call: "}</span>
+              <PhoneIcon size={17} className="me-3 shrink-0" />
               <span dir="ltr">{site.phone1}</span>
             </a>
-            <a href={waLink(t("cta.whatsappDefault"))} target="_blank" rel="noopener noreferrer"
+            <a href={waLink(t("cta.whatsappDefault"))} target="_blank" rel="noopener noreferrer" aria-label={locale === "ar" ? `واتساب ${site.whatsappDisplay}` : `WhatsApp ${site.whatsappDisplay}`}
               className="flex min-h-11 items-center text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
-              <span className="me-1 text-paper/55">{locale === "ar" ? "واتساب: " : "WhatsApp: "}</span>
+              <WhatsAppIcon size={17} className="me-3 shrink-0" />
               <span dir="ltr">{site.whatsappDisplay}</span>
             </a>
             <a href={`mailto:${site.email}`}
               className="flex min-h-11 items-center text-sm normal-case text-paper/65 transition-colors hover:text-paper cursor-pointer">
+              <MailIcon size={17} className="me-3 shrink-0" />
               {site.email}
             </a>
-            <p className="mt-3 text-xs text-silver">{site.address[locale]}</p>
+            <p className="flex min-h-11 items-center text-sm text-paper/65">
+              <PinIcon size={17} className="me-3 shrink-0" />
+              {site.address[locale]}
+            </p>
           </div>
         </div>
 
@@ -108,7 +114,7 @@ export function Footer() {
                 className="group inline-flex min-h-11 items-center gap-1.5 text-paper/55 transition-colors hover:text-paper cursor-pointer"
               >
                 <span className="text-silver">
-                  {locale === "ar" ? "صُمّم وطُوِّر بواسطة" : "Built by"}
+                  {locale === "ar" ? "صُمّم وطُوِّر بواسطة" : titleCaseEnglish("Built by")}
                 </span>
                 <span className="font-semibold normal-case tracking-wide">binhakim.dev</span>
                 <svg

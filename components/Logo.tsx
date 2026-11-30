@@ -18,11 +18,12 @@ export function Logo({
     <Image
       src="/brand/ionic-wordmark.png"
       alt="Ionic"
-      width={569}
-      height={224}
+      width={1058}
+      height={343}
       fetchPriority={priority ? "high" : undefined}
       loading={priority ? "eager" : undefined}
-      sizes="144px"
+      sizes="(min-width: 640px) 240px, 200px"
+      quality={100}
       className={`w-auto transition-[filter] duration-300 ${dark ? "brightness-0" : ""} ${className}`}
     />
   );

@@ -7,6 +7,7 @@ import { useLocale } from "@/lib/i18n";
 import { projectFilters, type Project } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 type Filter = Project["categoryKey"] | "all";
 
@@ -63,7 +64,7 @@ export function Portfolio({
         <p role="status" className={shown.length ? "sr-only" : "mt-8 text-sm text-platinum"}>
           {shown.length
             ? (locale === "ar" ? `عدد المشاريع المعروضة: ${shown.length}` : `Projects shown: ${shown.length}`)
-            : (locale === "ar" ? "لا توجد مشاريع في هذه الفئة." : "No projects in this category.")}
+            : (locale === "ar" ? "لا توجد مشاريع في هذه الفئة." : titleCaseEnglish("No projects in this category."))}
         </p>
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
@@ -83,7 +84,7 @@ export function Portfolio({
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
               {p.illustrativeImage && (
                 <span className="absolute start-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-xs text-paper">
-                  {locale === "ar" ? "صورة توضيحية" : "Illustrative image"}
+                  {locale === "ar" ? "صورة توضيحية" : titleCaseEnglish("Illustrative image")}
                 </span>
               )}
 

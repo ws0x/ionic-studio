@@ -9,18 +9,19 @@ import { PageHero } from "@/components/PageHero";
 import { Testimonials } from "@/components/Testimonials";
 import { Quote } from "@/components/Quote";
 import type { Testimonial } from "@/lib/content";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 function TestimonialsContent({ testimonials }: { testimonials: Testimonial[] }) {
   const { locale } = useLocale();
   return (
     <>
       <PageHero
-        eyebrow={locale === "ar" ? "آراء العملاء" : "Client voices"}
-        title={locale === "ar" ? "ماذا يقول عملاؤنا" : "What our clients say"}
+        eyebrow={locale === "ar" ? "آراء العملاء" : titleCaseEnglish("Client voices")}
+        title={locale === "ar" ? "ماذا يقول عملاؤنا" : titleCaseEnglish("What our clients say")}
         subtitle={
           locale === "ar"
             ? "أكثر من 250 مشروع منجز وعملاء يتحدثون بأنفسهم عن التجربة."
-            : "Over 250 projects delivered and clients who speak for themselves."
+            : titleCaseEnglish("Over 250 projects delivered and clients who speak for themselves.")
         }
         image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
       />

@@ -26,11 +26,11 @@ export function About() {
           </div>
           {/* Floating stat badge */}
           <div className="absolute -bottom-6 -end-0 rounded-2xl bg-ink px-6 py-5 text-paper lg:-end-8">
-            <span className="font-display text-4xl font-bold leading-none">12+</span>
+            <span className="font-display text-4xl font-bold leading-none">7</span>
             <p className="mt-1 text-[11px] uppercase tracking-[0.15em] text-paper/60">{t("stats.years")}</p>
           </div>
           {/* Floating inset image */}
-          <div className="absolute -top-6 -start-0 hidden aspect-square w-36 overflow-hidden rounded-2xl border-4 border-paper shadow-2xl lg:-start-8 lg:block">
+          <div className="absolute -top-6 -start-0 hidden aspect-square w-36 overflow-hidden rounded-2xl border-4 border-paper shadow-2xl lg:-start-4 lg:block">
             <Image
               src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=400&q=80"
               alt=""

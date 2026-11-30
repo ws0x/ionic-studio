@@ -6,11 +6,12 @@ import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import type { ProjectGalleryCategory, ProjectGalleryImage } from "@/lib/project-gallery";
 import { SectionHeading } from "./SectionHeading";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 type Filter = ProjectGalleryCategory | "all";
 
 const filters: { key: Filter; label: { en: string; ar: string } }[] = [
-  { key: "all", label: { en: "All spaces", ar: "كل المساحات" } },
+  { key: "all", label: { en: "All Spaces", ar: "كل المساحات" } },
   { key: "interior", label: { en: "Interiors", ar: "تصميم داخلي" } },
   { key: "architecture", label: { en: "Architecture", ar: "تصميم معماري" } },
 ];
@@ -105,7 +106,7 @@ export function ProjectGallery({
           <SectionHeading eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.subtitle} />
 
           {showFilters && (
-            <div className="flex flex-wrap gap-2 pb-1" aria-label={locale === "ar" ? "تصفية الصور" : "Filter gallery images"}>
+            <div className="flex flex-wrap gap-2 pb-1" aria-label={locale === "ar" ? "تصفية الصور" : titleCaseEnglish("Filter gallery images")}>
               {filters.map((item) => (
                 <button
                   key={item.key}
@@ -175,7 +176,7 @@ export function ProjectGallery({
         {showViewAll && (
           <div className="mt-11 flex justify-center">
             <Link href={href("/projects")} className="btn-secondary">
-              {locale === "ar" ? "استكشف كل الصور" : "Explore the full gallery"}
+              {locale === "ar" ? "استكشف كل الصور" : titleCaseEnglish("Explore the full gallery")}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:rotate-180">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
@@ -186,7 +187,7 @@ export function ProjectGallery({
 
       <dialog
         ref={dialogRef}
-        aria-label={locale === "ar" ? "عارض معرض الصور" : "Gallery image viewer"}
+        aria-label={locale === "ar" ? "عارض معرض الصور" : titleCaseEnglish("Gallery image viewer")}
         onClose={() => setSelectedId(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) closeDialog();

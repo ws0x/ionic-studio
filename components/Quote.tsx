@@ -6,6 +6,7 @@ import { projectTypeOptions } from "@/lib/content";
 import { site, waLink } from "@/lib/site";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 export function Quote() {
   const { t, locale } = useLocale();
@@ -94,7 +95,7 @@ export function Quote() {
               <p id="quote-error" role="alert" className="mt-4 text-sm font-medium text-red-800">{t("quote.required")}</p>
             )}
             <p id="quote-whatsapp-note" className="mt-5 text-sm text-platinum">
-              {locale === "ar" ? "سيفتح واتساب لتراجع رسالتك وترسلها." : "WhatsApp opens so you can review and send your message."}
+              {locale === "ar" ? "سيفتح واتساب لتراجع رسالتك وترسلها." : titleCaseEnglish("WhatsApp opens so you can review and send your message.")}
             </p>
 
             <button

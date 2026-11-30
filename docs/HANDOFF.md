@@ -145,3 +145,23 @@ and overwrite `public/brand/ionic-wordmark.png` (or change the `src` in `Logo.ts
 * Mobile audit (320/375, EN + AR): no horizontal overflow anywhere; fixed collapsed contact buttons (`flex-1` in a column flex), 44px tap
   targets in footer/nav/admin login/social icons, 10px badges -> 11px, hero video controls moved so they never sit under the WhatsApp button,
   shorter founder portraits on phones.
+
+
+---
+## UPDATE 4 (latest)
+* **master is now merged with codex/keystatic-admin-deploy** (fast-forward) and pushed; keep working on either, they are identical at this commit.
+* Titles: all three founders are just **Co-Founder** (content/founders/*.json, JSON-LD). Mohamed's credential and the stats/About badge now say **7** years
+  (Sherif's "15+ Years Experience" credential/bio was NOT changed - flag to client, it contradicts "7").
+* Address everywhere = **New Damietta, Egypt / دمياط الجديدة ، مصر** (`lib/site.ts`, JSON-LD). `secondaryAddress` removed.
+* Service cards on the home page no longer show the "…guide" link (the /services/[slug] pages still exist and are in the sitemap).
+* Footer contact rows use icons (phone, WhatsApp, mail, pin) instead of text labels; Contact section WhatsApp row uses the WhatsApp glyph
+  (`components/Icons.tsx`). The Contact side-panel shows the real logo instead of the "I" badge.
+* **Title Case**: `lib/title-case.ts` is applied in `t()`/`tx()` (English), in `lib/cms.ts` (`bi()` for CMS strings) and around English literals
+  in components. Only SHORT phrases (<= 9 words, no trailing period) are converted; paragraphs/sentences stay as written. Connector words
+  (a, an, the, and, of, in, on, to, by ...) stay lower-case.
+* **Logo quality**: `public/brand/ionic-wordmark.png` / `ionic-logo.png` were rebuilt (16x upscale + smoothstep edge reconstruction) from the 150px
+  Instagram avatar; still limited by the source. Replace with the original SVG/PNG when available (`components/Logo.tsx` uses quality 100).
+* **Favicons** (`app/favicon.ico`, `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.svg`) are the IONIC wordmark on a black
+  rounded square; wired in `app/SiteDocument.tsx`, `app/(studio)/layout.tsx`, and `editor/app/favicon.ico`.
+* Hero: content is vertically centred (`items-center`). Nav glass is now 96% opaque (text no longer bleeds through). About inset image no longer clipped on lg.
+* Audit (375px + 320px, EN + AR; desktop 1100px): no overflow, no <40px tap targets, no <11px text on all public pages.

@@ -11,6 +11,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Quote } from "@/components/Quote";
 import type { Founder, SiteVideo } from "@/lib/content";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 function FounderCard({ f, index }: { f: Founder; index: number }) {
   const { t, locale } = useLocale();
@@ -79,8 +80,8 @@ function FounderCard({ f, index }: { f: Founder; index: number }) {
             className="mt-3 min-h-11 self-start text-xs font-semibold uppercase tracking-[0.15em] text-ink underline underline-offset-4 cursor-pointer"
           >
             {open
-              ? locale === "ar" ? "عرض أقل" : "Show less"
-              : locale === "ar" ? "اقرأ المزيد" : "Read more"}
+              ? locale === "ar" ? "عرض أقل" : titleCaseEnglish("Show less")
+              : locale === "ar" ? "اقرأ المزيد" : titleCaseEnglish("Read more")}
           </button>
         )}
       </div>

@@ -4,6 +4,8 @@ import { useLocale } from "@/lib/i18n";
 import Image from "next/image";
 import { site, waLink } from "@/lib/site";
 import { SectionHeading } from "./SectionHeading";
+import { WhatsAppIcon } from "@/components/Icons";
+import { Logo } from "@/components/Logo";
 import { Reveal } from "./Reveal";
 
 function InstagramIcon() {
@@ -38,7 +40,7 @@ export function Contact() {
               <InfoRow label={t("contact.call")} href={`tel:${site.phone1Tel}`} icon="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z">
                 <span dir="ltr" className="font-semibold">{site.phone1}</span>
               </InfoRow>
-              <InfoRow label="WhatsApp" href={waLink(t("cta.whatsappDefault"))} icon="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z">
+              <InfoRow label="WhatsApp" href={waLink(t("cta.whatsappDefault"))} iconNode={<WhatsAppIcon size={18} />}>
                 <span dir="ltr" className="font-semibold">{site.whatsappDisplay}</span>
               </InfoRow>
               <InfoRow label={t("contact.email")} href={`mailto:${site.email}`} icon="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M3 7a2 2 0 012-2h14a2 2 0 012 2">
@@ -59,9 +61,7 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="btn-primary btn-mobile-lg sm:flex-1 justify-center cursor-pointer"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2z" />
-                </svg>
+                <WhatsAppIcon size={18} />
                 {t("contact.whatsapp")}
               </a>
               <a
@@ -84,9 +84,7 @@ export function Contact() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-ink/70 to-ink/30" />
             <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-paper">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-paper/20 bg-paper/5 backdrop-blur-sm">
-                <span className="font-display text-2xl font-bold text-paper">I</span>
-              </span>
+              <Logo className="h-12 sm:h-14" />
               <p className="mt-5 font-display text-2xl font-bold">{site.name[locale]}</p>
               <p className="mt-2 text-sm text-paper/60">{site.tagline[locale]}</p>
               <div className="mt-6 flex gap-4">
@@ -107,18 +105,21 @@ export function Contact() {
   );
 }
 
-function InfoRow({ label, href, icon, children }: {
+function InfoRow({ label, href, icon, iconNode, children }: {
   label: string;
   href?: string;
-  icon: string;
+  icon?: string;
+  iconNode?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const inner = (
     <div className="flex items-start gap-4">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-platinum">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d={icon} />
-        </svg>
+        {iconNode ?? (
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d={icon} />
+          </svg>
+        )}
       </span>
       <div>
         <div className="text-[11px] uppercase tracking-[0.12em] text-platinum mb-1">{label}</div>

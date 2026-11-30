@@ -12,12 +12,8 @@ export const site = {
   phone1Tel: "+201119988770",
   email: "info@ionicdesignhouse.com",
   address: {
-    ar: "كامبس مايند هاوس B11، ديستريكت 5، مراكز، طريق السخنة، القطامية الجديدة، القاهرة",
-    en: "B11 Mindhaus Campus, District 5, Marakez, New Kattameya, Cairo, Egypt",
-  },
-  secondaryAddress: {
-    ar: "استوديو التصميم وورش التنفيذ: دمياط، مصر",
-    en: "Design Studio & Fabrication: Damietta, Egypt",
+    ar: "دمياط الجديدة ، مصر",
+    en: "New Damietta, Egypt",
   },
   social: {
     instagram: "https://www.instagram.com/ionicdesignhouse",

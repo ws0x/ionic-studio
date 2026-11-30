@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/lib/site";
 import type { Locale } from "@/lib/locales";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 const SITE = site.domain;
 
@@ -48,10 +49,12 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.svg",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -79,8 +82,8 @@ const jsonLd = {
       areaServed: { "@type": "Country", name: "Egypt" },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "B11 Mindhaus Campus, District 5, Marakez, Ain Sokhna Road",
-        addressLocality: "New Kattameya, Cairo",
+        addressLocality: "New Damietta",
+        addressRegion: "Damietta",
         addressCountry: "EG",
       },
       contactPoint: [
@@ -107,8 +110,8 @@ const jsonLd = {
         },
       ],
       founder: [
-        { "@type": "Person", name: site.founders.founder.en, jobTitle: "Founder & Creative Design Director" },
-        { "@type": "Person", name: site.founders.coFounder.en, jobTitle: "Co-Founder & Head of Projects" },
+        { "@type": "Person", name: site.founders.founder.en, jobTitle: "Co-Founder" },
+        { "@type": "Person", name: site.founders.coFounder.en, jobTitle: "Co-Founder" },
         { "@type": "Person", name: site.founders.coFounder2.en, jobTitle: "Co-Founder" },
       ],
       sameAs: [site.social.instagram, site.social.facebook],
@@ -145,7 +148,7 @@ export default function SiteDocument({ children, locale, fontClassName }: {
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
         >
-          {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
+          {locale === "ar" ? "انتقل إلى المحتوى" : titleCaseEnglish("Skip to Content")}
         </a>
         <script
           type="application/ld+json"

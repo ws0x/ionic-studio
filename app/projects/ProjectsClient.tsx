@@ -9,6 +9,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { PageHero } from "@/components/PageHero";
 import { Quote } from "@/components/Quote";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 function ProjectsContent({ images }: { images: ProjectGalleryImage[] }) {
   const { t, locale } = useLocale();
@@ -16,11 +17,11 @@ function ProjectsContent({ images }: { images: ProjectGalleryImage[] }) {
     <>
       <PageHero
         eyebrow={t("work.eyebrow")}
-        title={locale === "ar" ? "مساحات مختارة" : "Selected Spaces"}
+        title={locale === "ar" ? "مساحات مختارة" : titleCaseEnglish("Selected Spaces")}
         subtitle={
           locale === "ar"
             ? "استكشف مجموعة من تصورات التصميم الداخلي والواجهات المعمارية."
-            : "Explore a curated gallery of interior design and architectural concepts."
+            : titleCaseEnglish("Explore a curated gallery of interior design and architectural concepts.")
         }
         image="/images/projects/gallery/modern-residence-facade.jpg"
       />

@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 import { waLink } from "@/lib/site";
+import { titleCaseEnglish } from "@/lib/title-case";
 
 /**
  * Floating WhatsApp call-to-action.
- * Eye-catching but refined: brand-green button with a slow soft halo, a short "Chat with us" pill that
+ * Eye-catching but refined: brand-green button with a slow soft halo, a short "Chat With Us" pill that
  * appears once shortly after load and then folds away (re-opens on hover/focus). Motion respects
  * prefers-reduced-motion. Uses the WhatsApp-only number from lib/site.
  */
@@ -26,8 +27,8 @@ export function FloatingWhatsApp() {
     };
   }, []);
 
-  const label = locale === "ar" ? "تحدّث معنا على واتساب" : "Chat with us on WhatsApp";
-  const short = locale === "ar" ? "تحدّث معنا" : "Chat with us";
+  const label = locale === "ar" ? "تحدّث معنا على واتساب" : titleCaseEnglish("Chat With Us on WhatsApp");
+  const short = locale === "ar" ? "تحدّث معنا" : titleCaseEnglish("Chat With Us");
 
   return (
     <a
