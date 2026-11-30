@@ -56,14 +56,22 @@ describe("restored (original) UI fed by the Keystatic content", () => {
     expect(screen.getAllByText("Mohamed Ashraf").length).toBeGreaterThan(0);
   });
 
-  it("Hero waits for the visitor to play a configured film", () => {
+  it("Hero shows the still without a film and autoplays a configured film", () => {
     const { container, unmount } = wrap(<Hero />);
     expect(container.querySelector("video")).toBeNull();
     unmount();
     const withVideo = wrap(<Hero video={{ src: "/videos/x.mp4", poster: null }} />);
-    expect(withVideo.container.querySelector("video")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Play video" }));
-    expect(withVideo.container.querySelector("video")).not.toBeNull();
+    const video = withVideo.container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video?.autoplay).toBe(true);
+    expect(video?.loop).toBe(true);
+    expect(video?.muted).toBe(true);
+  });
+
+  it("English copy keeps its original sentence case (no global capitalize)", () => {
+    const { container } = wrap(<Hero />);
+    expect(container.querySelector(".capitalize")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("We turn spaces into masterpieces");
   });
 
   it("Nav lists Founders and no Team / Careers / Track / Simulate", () => {

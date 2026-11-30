@@ -23,7 +23,7 @@ export const dict = {
 
   // Hero
   "hero.eyebrow":    { ar: "تصميم · تشطيب · إنشاء", en: "Design · Finishing · Construction" },
-  "hero.title":      { ar: "نحوّل المساحات إلى تحف معمارية", en: "We Turn Spaces Into Masterpieces" },
+  "hero.title":      { ar: "نحوّل المساحات إلى تحف معمارية", en: "We turn spaces into masterpieces" },
   "hero.subtitle":   {
     ar: "استوديو تشطيبات وتصميم داخلي راقٍ في مصر، من الرؤية حتى التسليم بمفتاح اليد، بدقة هندسية لا تقبل المساومة.",
     en: "A premium finishing and interior design studio in Egypt, from concept to turnkey delivery, with engineering precision that never compromises.",
@@ -146,7 +146,7 @@ export function LocaleProvider({ children, locale = "en" }: { children: ReactNod
 
   return (
     <LocaleContext.Provider value={{ locale, dir: locale === "ar" ? "rtl" : "ltr", t, tx, href }}>
-      <div className={locale === "en" ? "capitalize" : ""}>{children}</div>
+      {children}
     </LocaleContext.Provider>
   );
 }

@@ -4,14 +4,32 @@
     {
       "name": "ionic-studio",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3007
     },
     {
       "name": "ionic-editor",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "editor:dev"],
+      "runtimeArgs": [
+        "run",
+        "editor:dev"
+      ],
       "port": 3008
+    },
+    {
+      "name": "ionic-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3017"
+      ],
+      "port": 3017
     }
   ]
 }
