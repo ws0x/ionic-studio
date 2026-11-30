@@ -1,0 +1,13 @@
+{
+  "slug": "contemporary-kitchen",
+  "order": 3,
+  "published": true,
+  "title": { "en": "The Everyday Kitchen", "ar": "مطبخ للحياة اليومية" },
+  "description": { "en": "Kitchen design concept", "ar": "تصور لتصميم المطبخ" },
+  "alt": {
+    "en": "A compact contemporary kitchen with warm timber cabinetry and a pale stone worktop.",
+    "ar": "مطبخ معاصر بخزائن خشبية دافئة وسطح عمل حجري فاتح."
+  },
+  "category": "interior",
+  "image": "contemporary-kitchen.jpg"
+}

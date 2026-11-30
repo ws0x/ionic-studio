@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { useLocale } from "@/lib/i18n";
-import { founders } from "@/lib/content";
+import type { Founder } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 
-export function FoundersTeaser() {
-  const { t, locale } = useLocale();
+export function FoundersTeaser({ founders }: { founders: Founder[] }) {
+  const { t, locale, href } = useLocale();
 
   return (
     <section className="bg-paper py-24 md:py-36">
@@ -19,13 +19,13 @@ export function FoundersTeaser() {
             title={t("founders.title")}
           />
           <Reveal>
-            <Link href="/founders" className="btn-secondary whitespace-nowrap cursor-pointer">
+            <Link href={href("/founders")} className="btn-secondary whitespace-nowrap cursor-pointer">
               {t("founders.viewAll")}
             </Link>
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           {founders.map((f, i) => (
             <Reveal
               key={i}
@@ -33,17 +33,20 @@ export function FoundersTeaser() {
               as="article"
               className="group relative overflow-hidden rounded-2xl bg-mist cursor-default"
             >
-              <div className="flex flex-col sm:flex-row">
+              <div className="flex flex-col sm:flex-row xl:flex-col">
                 {/* Portrait */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-auto sm:h-auto sm:min-h-[240px] sm:w-48 shrink-0">
-                  <Image
+                {f.image && (
+                  <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-line sm:aspect-auto sm:w-48 xl:aspect-[4/3] xl:w-full">
+                    <Image
                     src={f.image}
-                    alt={`${f.name.en}, ${f.title.en}, Ionic Design House`}
+                    alt=""
                     fill
-                    sizes="(max-width: 640px) 100vw, 192px"
-                    className="object-cover object-top grayscale transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
+                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 192px, 100vw"
+                    unoptimized={!f.image.startsWith("/") && !f.image.startsWith("https://images.unsplash.com/")}
+                    className="object-cover object-top grayscale motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
                 {/* Info */}
                 <div className="flex flex-col justify-center p-7">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-platinum">
@@ -55,9 +58,9 @@ export function FoundersTeaser() {
                   <p className="mt-3 text-sm leading-relaxed text-platinum line-clamp-3">
                     {f.bio1[locale]}
                   </p>
-                  <blockquote className="mt-4 border-s-2 border-silver ps-4 text-sm italic text-ink/70">
+                  {f.quote[locale] && <blockquote className="mt-4 border-s-2 border-silver ps-4 text-sm italic text-ink/70">
                     {f.quote[locale]}
-                  </blockquote>
+                  </blockquote>}
                 </div>
               </div>
             </Reveal>

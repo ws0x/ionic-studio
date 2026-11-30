@@ -1,0 +1,13 @@
+{
+  "slug": "residential-reception",
+  "order": 5,
+  "published": true,
+  "title": { "en": "A Welcoming Arrival", "ar": "استقبال يبعث على الترحيب" },
+  "description": { "en": "Reception and hallway concept", "ar": "تصور للاستقبال والممر" },
+  "alt": {
+    "en": "A softly lit residential hallway with marble flooring, warm timber and a sculptural console.",
+    "ar": "ممر سكني بإضاءة هادئة وأرضية رخامية ولمسات خشبية ووحدة عرض انسيابية."
+  },
+  "category": "interior",
+  "image": "residential-reception.jpg"
+}

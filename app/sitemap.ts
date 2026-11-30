@@ -1,38 +1,16 @@
 import type { MetadataRoute } from "next";
-
-const BASE = "https://ionicdesignhouse.com";
+import { languageAlternates } from "@/lib/locales";
+import { site } from "@/lib/site";
+import { getServices } from "@/lib/cms";
+import { hasServiceGuide } from "@/lib/service-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: BASE,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${BASE}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE}/founders`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/simulate`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/testimonials`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-  ];
+  const servicePaths = getServices().flatMap(({ slug }) => hasServiceGuide(slug) ? [`/services/${slug}`] : []);
+  return ["/", "/projects", "/founders", "/testimonials", ...servicePaths].flatMap((path) => {
+    const paths = languageAlternates(path);
+    const languages = Object.fromEntries(
+      Object.entries(paths).map(([locale, value]) => [locale, new URL(value, site.domain).href]),
+    );
+    return [languages.en, languages.ar].map((url) => ({ url, alternates: { languages } }));
+  });
 }

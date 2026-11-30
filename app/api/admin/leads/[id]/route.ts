@@ -1,15 +1,13 @@
 ﻿import { NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/admin-auth";
+import { guard, LEAD_STAFF } from "@/lib/admin-guard";
 import { updateLead, deleteLead, type LeadStatus } from "@/lib/db";
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await isAuthenticated();
-  if (!auth) {
-    return NextResponse.json({ error: "Unauthorized access." }, { status: 401 });
-  }
+  const denied = await guard(LEAD_STAFF);
+  if (denied) return denied;
 
   const { id } = await params;
   try {
@@ -31,10 +29,8 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const auth = await isAuthenticated();
-  if (!auth) {
-    return NextResponse.json({ error: "Unauthorized access." }, { status: 401 });
-  }
+  const denied = await guard(LEAD_STAFF);
+  if (denied) return denied;
 
   const { id } = await params;
   const deleted = await deleteLead(id);

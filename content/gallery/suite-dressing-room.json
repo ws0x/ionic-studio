@@ -1,0 +1,13 @@
+{
+  "slug": "suite-dressing-room",
+  "order": 4,
+  "published": true,
+  "title": { "en": "A Calm Bedroom Suite", "ar": "جناح نوم هادئ" },
+  "description": { "en": "Bedroom and dressing concept", "ar": "تصور لغرفة النوم وغرفة الملابس" },
+  "alt": {
+    "en": "A light-filled bedroom with built-in wardrobes, warm wood shelving and soft neutral finishes.",
+    "ar": "غرفة نوم مضاءة طبيعياً بخزائن مدمجة وأرفف خشبية وتشطيبات هادئة."
+  },
+  "category": "interior",
+  "image": "suite-dressing-room.jpg"
+}

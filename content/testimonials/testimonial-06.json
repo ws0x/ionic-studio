@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-06",
+  "order": 6,
+  "stars": 5,
+  "quote": {
+    "ar": "بنوا لي مطعمي من الصفر وكانوا شركاء حقيقيين في الرؤية. العملاء يمدحون المكان بشكل مستمر.",
+    "en": "They built my restaurant from scratch and were true partners in vision. Clients constantly praise the space."
+  },
+  "name": {
+    "ar": "نادين عمر",
+    "en": "Nadine Omar"
+  },
+  "role": {
+    "ar": "صاحبة مطعم، المعادي",
+    "en": "Restaurant Owner, Maadi"
+  }
+}

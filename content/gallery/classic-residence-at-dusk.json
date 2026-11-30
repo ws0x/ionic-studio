@@ -1,0 +1,13 @@
+{
+  "slug": "classic-residence-at-dusk",
+  "order": 6,
+  "published": true,
+  "title": { "en": "Classic Lines at Dusk", "ar": "خطوط كلاسيكية عند الغروب" },
+  "description": { "en": "Exterior design concept", "ar": "تصور للتصميم الخارجي" },
+  "alt": {
+    "en": "A classic residence with illuminated balconies and ornate architectural details at dusk.",
+    "ar": "واجهة سكنية كلاسيكية بشرفات مضاءة وتفاصيل معمارية مزخرفة عند الغروب."
+  },
+  "category": "architecture",
+  "image": "classic-residence-at-dusk.jpg"
+}

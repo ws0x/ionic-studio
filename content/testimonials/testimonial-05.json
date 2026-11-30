@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-05",
+  "order": 5,
+  "stars": 5,
+  "quote": {
+    "ar": "التفاصيل الدقيقة هي ما يميزهم. يلاحظون ما لا تلاحظه أنت وينفّذونه بإتقان. استوديو لا مثيل له في مصر.",
+    "en": "Fine detail is what sets them apart. They notice what you don't and execute it with mastery. A studio without equal in Egypt."
+  },
+  "name": {
+    "ar": "خالد منصور",
+    "en": "Khaled Mansour"
+  },
+  "role": {
+    "ar": "مهندس معماري",
+    "en": "Architect"
+  }
+}

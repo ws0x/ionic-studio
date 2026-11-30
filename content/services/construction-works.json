@@ -1,0 +1,13 @@
+{
+  "slug": "construction-works",
+  "order": 6,
+  "icon": "M6 3h12l3 7-9 11L3 10z",
+  "title": {
+    "ar": "أعمال إنشائية",
+    "en": "Construction Works"
+  },
+  "desc": {
+    "ar": "بناء وتعديل وترميم بإشراف هندسي معتمد وضمان على الأعمال.",
+    "en": "Building, modification and renovation under certified engineering supervision."
+  }
+}

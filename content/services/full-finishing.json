@@ -1,0 +1,13 @@
+{
+  "slug": "full-finishing",
+  "order": 1,
+  "icon": "M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6",
+  "title": {
+    "ar": "تشطيبات متكاملة",
+    "en": "Full Finishing"
+  },
+  "desc": {
+    "ar": "تشطيب الوحدة بالكامل من المحارة حتى التسليم بمفتاح اليد بمواد راقية.",
+    "en": "Complete unit finishing from plaster to turnkey handover with premium materials."
+  }
+}

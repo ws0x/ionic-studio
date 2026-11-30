@@ -1,0 +1,13 @@
+{
+  "slug": "modern-residence-facade",
+  "order": 1,
+  "published": true,
+  "title": { "en": "A Modern Residence", "ar": "واجهة سكنية عصرية" },
+  "description": { "en": "Exterior design concept", "ar": "تصور للتصميم الخارجي" },
+  "alt": {
+    "en": "A contemporary multi-storey residence framed by neighboring homes and clear blue sky.",
+    "ar": "واجهة سكنية معاصرة متعددة الطوابق تحيط بها منازل مجاورة وسماء زرقاء."
+  },
+  "category": "architecture",
+  "image": "modern-residence-facade.jpg"
+}

@@ -17,7 +17,7 @@ export function SectionHeading({
   align?: "start" | "center";
   large?: boolean;
 }) {
-  const mutedColor = light ? "text-paper/50" : "text-platinum";
+  const mutedColor = light ? "text-silver" : "text-platinum";
   const titleColor = light ? "text-paper" : "text-ink";
   const subtitleColor = light ? "text-paper/65" : "text-platinum";
 
@@ -25,7 +25,7 @@ export function SectionHeading({
     <Reveal className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       <p
         className={`eyebrow mb-5 ${mutedColor} ${align === "center" ? "justify-center" : ""}`}
-        style={{ "--color-platinum": light ? "rgba(255,255,255,0.4)" : undefined } as React.CSSProperties}
+        style={{ "--color-platinum": light ? "#c8c8c4" : undefined } as React.CSSProperties}
       >
         {eyebrow}
       </p>

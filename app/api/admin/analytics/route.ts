@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/admin-auth";
-import { getLeads, getContent, type LeadStatus } from "@/lib/db";
+import { guard, ADMINS } from "@/lib/admin-guard";
+import { getLeads, type LeadStatus } from "@/lib/db";
 
 export async function GET() {
-  const auth = await isAuthenticated();
-  if (!auth) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await guard(ADMINS);
+  if (denied) return denied;
 
   try {
-    const [leads, content] = await Promise.all([getLeads(), getContent()]);
+    const leads = await getLeads();
 
     const totalLeads = leads.length;
 
@@ -44,13 +42,7 @@ export async function GET() {
 
     // 3. Estimated Pipeline Valuation (EGP)
     // Estimate each lead: parse numeric area (default 180 m²) * average package rate (default 14,000 EGP/m²)
-    const avgRatePerMeter =
-      content.packages.length > 0
-        ? Math.round(
-            content.packages.reduce((acc, p) => acc + (p.minRate + p.maxRate) / 2, 0) /
-              content.packages.length
-          )
-        : 14000;
+    const avgRatePerMeter = 14000; // indicative EGP/m² used for the pipeline estimate
 
     let totalPipelineValue = 0;
     leads.forEach((l) => {
@@ -96,9 +88,6 @@ export async function GET() {
         recentLeadsCount,
         conversionRate,
         totalPipelineValue,
-        activeProjectsCount: content.projects.length,
-        showcasesCount: content.beforeAfter.length,
-        packagesCount: content.packages.length,
       },
       stages: stageCounts,
       spaceTypes: spaceTypeCounts,

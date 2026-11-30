@@ -1,0 +1,13 @@
+{
+  "slug": "bedroom-panorama",
+  "order": 8,
+  "published": true,
+  "title": { "en": "An Unhurried Retreat", "ar": "مساحة للاسترخاء" },
+  "description": { "en": "Bedroom design concept", "ar": "تصور لتصميم غرفة النوم" },
+  "alt": {
+    "en": "A panoramic bedroom with a curved headboard, dressing table and integrated warm lighting.",
+    "ar": "غرفة نوم بانورامية بلوح خلفي منحني وطاولة تزيين وإضاءة دافئة مدمجة."
+  },
+  "category": "interior",
+  "image": "bedroom-panorama.jpg"
+}

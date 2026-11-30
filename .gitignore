@@ -52,3 +52,11 @@ data/db/*.tmp
 public/uploads/*
 !public/uploads/.gitkeep
 
+
+# Keystatic editor (separate app in /editor)
+/editor/node_modules/
+/editor/.next/
+
+# Runtime uploads (tracker site photos) are not source
+/public/uploads/*
+!/public/uploads/.gitkeep

@@ -1,0 +1,25 @@
+{
+  "slug": "new-capital-corporate-hq",
+  "order": 3,
+  "published": true,
+  "title": {
+    "ar": "مكاتب العاصمة الإدارية",
+    "en": "New Capital Corporate HQ"
+  },
+  "desc": {
+    "ar": "مقر شركة بتصميم مؤسسي راقٍ يعكس هوية العلامة التجارية.",
+    "en": "Corporate headquarters with premium institutional design reflecting brand identity."
+  },
+  "category": {
+    "ar": "مكاتب",
+    "en": "Office"
+  },
+  "categoryKey": "office",
+  "location": {
+    "ar": "العاصمة الإدارية",
+    "en": "New Capital"
+  },
+  "area": "1,200 m²",
+  "image": null,
+  "externalImage": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80"
+}

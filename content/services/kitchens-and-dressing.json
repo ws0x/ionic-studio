@@ -1,0 +1,13 @@
+{
+  "slug": "kitchens-and-dressing",
+  "order": 4,
+  "icon": "M3 10h18M7 10V6a5 5 0 0110 0v4M5 10v11h14V10",
+  "title": {
+    "ar": "مطابخ ودريسنج",
+    "en": "Kitchens & Dressing"
+  },
+  "desc": {
+    "ar": "مطابخ ودريسنج بتصميم عملي وخامات تدوم لسنوات.",
+    "en": "Kitchens and dressing rooms with functional layouts and enduring materials."
+  }
+}

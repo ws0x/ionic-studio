@@ -14,11 +14,6 @@ describe("GET /api/admin/backup", () => {
   it("exports a valid JSON backup with attachment headers", async () => {
     vi.spyOn(authModule, "isAuthenticated").mockResolvedValueOnce(true);
     vi.spyOn(dbModule, "getLeads").mockResolvedValueOnce([]);
-    vi.spyOn(dbModule, "getContent").mockResolvedValueOnce({
-      projects: [],
-      packages: [],
-      beforeAfter: [],
-    });
 
     const res = await GET();
     expect(res.status).toBe(200);

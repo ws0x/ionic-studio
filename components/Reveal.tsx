@@ -7,22 +7,18 @@ export function Reveal({
   className = "",
   delay = 0,
   as: Tag = "div",
-  onClick,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   as?: keyof React.JSX.IntrinsicElements;
-  onClick?: () => void;
 }) {
   const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(() => {
-    return typeof window !== "undefined" && typeof window.IntersectionObserver === "undefined";
-  });
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -46,14 +42,12 @@ export function Reveal({
     style?: React.CSSProperties;
     className?: string;
     children?: ReactNode;
-    onClick?: () => void;
   }>;
   return (
     <Comp
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`reveal ${shown ? "in" : ""} ${className}`}
-      onClick={onClick}
     >
       {children}
     </Comp>

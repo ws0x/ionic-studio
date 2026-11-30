@@ -1,0 +1,40 @@
+{
+  "slug": "sherif-el-maghalawy",
+  "order": 1,
+  "name": {
+    "ar": "شريف المغالاوي",
+    "en": "Sherif El-Maghalawy"
+  },
+  "title": {
+    "ar": "المؤسس والمدير الإبداعي",
+    "en": "Founder & Creative Director"
+  },
+  "bio1": {
+    "ar": "أسس شريف المغالاوي دار أيونيك ديزاين بنظرة واحدة راسخة: أن كل مساحة تستحق أن تكون استثنائية. خريج كلية الهندسة بخبرة تمتد لأكثر من 15 عاماً في تحويل الفراغات السكنية والتجارية والفندقية في مصر والعالم العربي.",
+    "en": "Sherif El-Maghalawy founded Ionic Design House with a singular conviction: that every space deserves to be extraordinary. A graduate of the Faculty of Engineering, Architecture Department, with over 15 years transforming residential, commercial, and hospitality spaces across Egypt and the Arab world."
+  },
+  "bio2": {
+    "ar": "تمزج فلسفته التصميمية بين التناسب الكلاسيكي والتكثيف المعاصر، مساحات تتنفس وتدوم وتلهم. يؤمن شريف أن الفخامة ليست مسألة تكلفة، بل مسألة نية في اختيار المواد ودقة التنفيذ وعمق الفهم بين المصمم والعميل.",
+    "en": "His design philosophy merges classical proportion with contemporary restraint, spaces that breathe, endure, and inspire. Sherif believes that luxury is not a matter of cost, but of intention: in the selection of materials, the precision of execution, and the depth of understanding between designer and client."
+  },
+  "quote": {
+    "ar": "\"نحن لا نصمم غرفاً. نصمم حياة.\"",
+    "en": "\"We do not design rooms. We design lives.\""
+  },
+  "credentials": [
+    {
+      "ar": "كلية الهندسة، قسم العمارة",
+      "en": "Faculty of Engineering, Architecture"
+    },
+    {
+      "ar": "+15 سنة خبرة",
+      "en": "15+ Years Experience"
+    },
+    {
+      "ar": "مصر والعالم العربي",
+      "en": "Egypt & Arab World"
+    }
+  ],
+  "photo": "",
+  "externalPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+}

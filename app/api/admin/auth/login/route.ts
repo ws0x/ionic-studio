@@ -22,11 +22,7 @@ export async function POST(request: Request) {
       role: user.role,
     });
 
-    const defaultRoute = user.role === "site_engineer" 
-      ? "/admin/tracker" 
-      : user.role === "sales_rep" 
-      ? "/admin/leads" 
-      : "/admin";
+    const defaultRoute = user.role === "sales_rep" ? "/admin/leads" : "/admin";
 
     const response = NextResponse.json({
       success: true,

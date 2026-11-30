@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-03",
+  "order": 3,
+  "stars": 5,
+  "quote": {
+    "ar": "أفضل قرار اتخذته هو التعامل مع شريف ومحمد. الميزانية محترمة والنتيجة تحفة معمارية حقيقية.",
+    "en": "The best decision I made was working with Sherif and Mohamed. Budget respected, the result a true architectural masterpiece."
+  },
+  "name": {
+    "ar": "كريم فؤاد",
+    "en": "Karim Fouad"
+  },
+  "role": {
+    "ar": "مستثمر عقاري",
+    "en": "Real-estate Developer"
+  }
+}

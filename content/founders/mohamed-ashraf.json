@@ -1,0 +1,40 @@
+{
+  "slug": "mohamed-ashraf",
+  "order": 2,
+  "name": {
+    "ar": "محمد أشرف",
+    "en": "Mohamed Ashraf"
+  },
+  "title": {
+    "ar": "المؤسس المشارك ومدير المشاريع",
+    "en": "Co-Founder & Head of Projects"
+  },
+  "bio1": {
+    "ar": "شارك محمد أشرف في تأسيس دار أيونيك ديزاين حاملاً معه إتقاناً في علوم الإنشاء وإدارة المشاريع. حيث يحلم شريف بالفراغات والأضواء، يحوّل محمد تلك الأحلام إلى واقع في الموعد المحدد، ضمن الميزانية، وبلا تنازلات.",
+    "en": "Mohamed Ashraf co-founded Ionic Design House bringing a mastery of construction science and project delivery. Where Sherif dreams in space and light, Mohamed engineers those dreams into reality, on time, within budget, and without compromise."
+  },
+  "bio2": {
+    "ar": "بخلفيته في إدارة البناء وشغفه بالفن التقني للتشطيب الراقي، يشرف محمد على كل مشروع من الأساس حتى اللمسة الأخيرة. جنباً إلى جنب مع شريف، أسّسا ستوديو تتلازم فيه الرؤية الإبداعية والدقة الهندسية بشكل لا انفصام فيه.",
+    "en": "With a background in construction management and a passion for the technical artistry of fine finishing, Mohamed oversees every project from foundation to final touch. Together with Sherif, they built a studio where creative vision and engineering precision are inseparable."
+  },
+  "quote": {
+    "ar": "\"التميز في التنفيذ هو ما يحوّل التصميم الجيد إلى فن خالد.\"",
+    "en": "\"Excellence in execution is what transforms good design into timeless art.\""
+  },
+  "credentials": [
+    {
+      "ar": "إدارة البناء والمشاريع",
+      "en": "Construction & Project Management"
+    },
+    {
+      "ar": "+12 سنة خبرة",
+      "en": "12+ Years Experience"
+    },
+    {
+      "ar": "250+ مشروع منجز",
+      "en": "250+ Projects Delivered"
+    }
+  ],
+  "photo": "/images/founders/mohamed-ashraf.png",
+  "externalPhoto": ""
+}

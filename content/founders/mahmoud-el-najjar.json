@@ -1,0 +1,27 @@
+{
+  "slug": "mahmoud-el-najjar",
+  "order": 3,
+  "name": {
+    "ar": "محمود النجار",
+    "en": "Mahmoud El-Najjar"
+  },
+  "title": {
+    "ar": "المؤسس المشارك",
+    "en": "Co-Founder"
+  },
+  "bio1": {
+    "ar": "محمود النجار أحد مؤسسي دار أيونيك ديزاين، ويشارك في قيادة الاستوديو وصياغة رؤيته.",
+    "en": "Mahmoud El-Najjar is a co-founder of Ionic Design House and helps lead the studio and shape its direction."
+  },
+  "bio2": {
+    "ar": "",
+    "en": ""
+  },
+  "quote": {
+    "ar": "",
+    "en": ""
+  },
+  "credentials": [],
+  "photo": "/images/founders/mahmoud-el-najjar.png",
+  "externalPhoto": ""
+}

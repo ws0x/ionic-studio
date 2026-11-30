@@ -1,0 +1,25 @@
+{
+  "slug": "north-coast-resort-villa",
+  "order": 5,
+  "published": true,
+  "title": {
+    "ar": "منتجع الساحل الشمالي",
+    "en": "North Coast Resort Villa"
+  },
+  "desc": {
+    "ar": "فيلا ساحلية بأسلوب معماري متوسطي مع لمسات معاصرة راقية.",
+    "en": "Coastal villa with Mediterranean architecture and refined contemporary touches."
+  },
+  "category": {
+    "ar": "سكني",
+    "en": "Residential"
+  },
+  "categoryKey": "residential",
+  "location": {
+    "ar": "الساحل الشمالي",
+    "en": "North Coast"
+  },
+  "area": "480 m²",
+  "image": null,
+  "externalImage": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+}

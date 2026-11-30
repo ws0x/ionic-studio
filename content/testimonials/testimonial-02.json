@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-02",
+  "order": 2,
+  "stars": 5,
+  "quote": {
+    "ar": "حوّلوا مكتبنا إلى مساحة تليق بعملائنا. الاحترافية والذوق في كل تفصيلة. لا أتخيل التعامل مع أحد غيرهم.",
+    "en": "They turned our office into a space worthy of our clients. Professionalism and refined taste in every detail. I can't imagine working with anyone else."
+  },
+  "name": {
+    "ar": "منى خليل",
+    "en": "Mona Khalil"
+  },
+  "role": {
+    "ar": "مديرة تنفيذية",
+    "en": "Chief Executive Officer"
+  }
+}

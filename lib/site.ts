@@ -29,6 +29,7 @@ export const site = {
   founders: {
     founder: { ar: "شريف المغالاوي", en: "Sherif El-Maghalawy" },
     coFounder: { ar: "محمد أشرف", en: "Mohamed Ashraf" },
+    coFounder2: { ar: "محمود النجار", en: "Mahmoud El-Najjar" },
   },
 } as const;
 

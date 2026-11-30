@@ -1,0 +1,13 @@
+{
+  "slug": "living-room-panorama",
+  "order": 2,
+  "published": true,
+  "title": { "en": "Warm, Quiet Living", "ar": "معيشة دافئة وهادئة" },
+  "description": { "en": "Living room design concept", "ar": "تصور لتصميم غرفة المعيشة" },
+  "alt": {
+    "en": "A panoramic living room with sculptural seating, soft stone finishes and warm lighting.",
+    "ar": "غرفة معيشة بانورامية بمقاعد انسيابية وتشطيبات حجرية وإضاءة دافئة."
+  },
+  "category": "interior",
+  "image": "living-room-panorama.jpg"
+}

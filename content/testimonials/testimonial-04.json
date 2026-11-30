@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-04",
+  "order": 4,
+  "stars": 5,
+  "quote": {
+    "ar": "تعاملت معهم في مشروعين متتاليين وسأتعامل معهم في الثالث. الجودة ثابتة والتواصل سلس والنتائج دائماً مذهلة.",
+    "en": "Worked with them on two consecutive projects and will on the third. Consistent quality, smooth communication, always breathtaking results."
+  },
+  "name": {
+    "ar": "سارة إبراهيم",
+    "en": "Sara Ibrahim"
+  },
+  "role": {
+    "ar": "مصممة أزياء، الزمالك",
+    "en": "Fashion Designer, Zamalek"
+  }
+}

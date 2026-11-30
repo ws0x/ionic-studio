@@ -23,16 +23,13 @@ describe("i18n Dictionary Parity and Completeness", () => {
     const requiredKeys: DictKey[] = [
       "nav.home",
       "nav.projects",
-      "nav.simulate",
       "nav.quote",
       "hero.title",
       "hero.ctaPrimary",
       "quote.name",
       "quote.phone",
-      "quote.submit",
-      "quote.stage",
-      "quote.successTitle",
-      "work.simulateCTA",
+      "nav.founders",
+      "nav.testimonials",
     ];
 
     for (const req of requiredKeys) {

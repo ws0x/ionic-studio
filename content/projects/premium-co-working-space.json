@@ -1,0 +1,25 @@
+{
+  "slug": "premium-co-working-space",
+  "order": 7,
+  "published": true,
+  "title": {
+    "ar": "مساحة عمل مشتركة",
+    "en": "Premium Co-working Space"
+  },
+  "desc": {
+    "ar": "مساحة عمل معاصرة تعزز الإنتاجية والإلهام في آنٍ واحد.",
+    "en": "Contemporary work environment designed to boost productivity and inspire creativity."
+  },
+  "category": {
+    "ar": "مكاتب",
+    "en": "Office"
+  },
+  "categoryKey": "office",
+  "location": {
+    "ar": "أكتوبر",
+    "en": "6th of October"
+  },
+  "area": "560 m²",
+  "image": null,
+  "externalImage": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80"
+}

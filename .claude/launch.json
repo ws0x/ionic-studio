@@ -5,7 +5,13 @@
       "name": "ionic-studio",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "port": 3000
+      "port": 3007
+    },
+    {
+      "name": "ionic-editor",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "editor:dev"],
+      "port": 3008
     }
   ]
 }

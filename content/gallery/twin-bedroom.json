@@ -1,0 +1,13 @@
+{
+  "slug": "twin-bedroom",
+  "order": 7,
+  "published": true,
+  "title": { "en": "A Shared Bedroom", "ar": "غرفة نوم مشتركة" },
+  "description": { "en": "Bedroom design concept", "ar": "تصور لتصميم غرفة النوم" },
+  "alt": {
+    "en": "A softly lit twin bedroom with two upholstered beds and a warm, neutral palette.",
+    "ar": "غرفة نوم هادئة بسريرين مبطنين ولوحة ألوان محايدة ودافئة."
+  },
+  "category": "interior",
+  "image": "twin-bedroom.jpg"
+}

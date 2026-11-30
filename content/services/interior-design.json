@@ -1,0 +1,13 @@
+{
+  "slug": "interior-design",
+  "order": 2,
+  "icon": "M4 7h16M4 12h16M4 17h10",
+  "title": {
+    "ar": "تصميم داخلي",
+    "en": "Interior Design"
+  },
+  "desc": {
+    "ar": "تصاميم ثلاثية الأبعاد تترجم ذوقك إلى واقع قبل البدء في التنفيذ.",
+    "en": "3D concepts that translate your vision into reality before a single wall is touched."
+  }
+}

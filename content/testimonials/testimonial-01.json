@@ -1,0 +1,17 @@
+{
+  "slug": "testimonial-01",
+  "order": 1,
+  "stars": 5,
+  "quote": {
+    "ar": "سلّموا فيلتي في الموعد بالضبط والتشطيب يفوق ما تخيلت. فريق محترف جداً وشفافية كاملة في كل خطوة. أيونيك ديزاين هاوس هي المعيار.",
+    "en": "They delivered my villa exactly on time, finished beyond what I imagined. Extremely professional team with full transparency at every step. Ionic Design House is the benchmark."
+  },
+  "name": {
+    "ar": "أحمد سمير",
+    "en": "Ahmed Samir"
+  },
+  "role": {
+    "ar": "صاحب فيلا، التجمع الخامس",
+    "en": "Villa Owner, New Cairo"
+  }
+}

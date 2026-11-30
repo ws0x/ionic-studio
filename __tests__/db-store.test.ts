@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
 import {
-  getContent,
-  getDbPackages,
-  updateDbPackage,
   createLead,
   getLeads,
   getLeadById,
@@ -10,35 +7,7 @@ import {
   deleteLead,
 } from "@/lib/db";
 
-describe("Database & Content Storage Layer", () => {
-  it("initializes and returns default seeded content", async () => {
-    const content = await getContent();
-    expect(content.packages.length).toBeGreaterThanOrEqual(3);
-    expect(content.projects.length).toBeGreaterThanOrEqual(3);
-    expect(content.beforeAfter.length).toBeGreaterThanOrEqual(3);
-  });
-
-  it("can update finishing package rates dynamically", async () => {
-    const originalPackages = await getDbPackages();
-    const signature = originalPackages.find((p) => p.id === "signature");
-    expect(signature).toBeDefined();
-
-    const updated = await updateDbPackage("signature", {
-      minRate: 10000,
-      maxRate: 13000,
-    });
-
-    expect(updated).not.toBeNull();
-    expect(updated?.minRate).toBe(10000);
-    expect(updated?.maxRate).toBe(13000);
-
-    // Restore
-    await updateDbPackage("signature", {
-      minRate: 9500,
-      maxRate: 12500,
-    });
-  });
-
+describe("Leads storage layer", () => {
   it("creates, retrieves, updates, and deletes leads", async () => {
     const initialLeads = await getLeads();
     expect(initialLeads.length).toBeGreaterThanOrEqual(0);

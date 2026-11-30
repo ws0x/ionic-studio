@@ -1,24 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/admin-auth";
-import { getLeads, getContent, type ContentStore } from "@/lib/db";
-import {
-  projects as initialProjects,
-  finishingPackages as initialPackages,
-  beforeAfterCases as initialBeforeAfter,
-} from "@/lib/content";
+import { guard, ADMINS } from "@/lib/admin-guard";
+import { getLeads } from "@/lib/db";
 import fs from "fs";
 import path from "path";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const auth = await isAuthenticated();
-  if (!auth) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await guard(ADMINS);
+  if (denied) return denied;
 
   try {
-    const [leads, content] = await Promise.all([getLeads(), getContent()]);
+    const leads = await getLeads();
 
     const backupPayload = {
       version: "1.0",
@@ -26,7 +19,6 @@ export async function GET() {
       studio: "Ionic Design House - Cairo",
       data: {
         leads,
-        content,
       },
     };
 
@@ -50,50 +42,16 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const auth = await isAuthenticated();
-  if (!auth) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await guard(ADMINS);
+  if (denied) return denied;
 
   try {
     const body = await req.json();
 
-    // Reset to factory defaults
-    if (body.action === "reset_to_factory") {
-      const dbDir = path.join(process.cwd(), "data", "db");
-      const contentFile = path.join(dbDir, "content.json");
-
-      const factoryContent: ContentStore = {
-        projects: initialProjects,
-        packages: initialPackages,
-        beforeAfter: initialBeforeAfter,
-      };
-
-      await fs.promises.writeFile(
-        contentFile,
-        JSON.stringify(factoryContent, null, 2),
-        "utf8"
-      );
-
-      return NextResponse.json({
-        success: true,
-        message: "Content restored to initial studio defaults.",
-      });
-    }
-
     // Restore from uploaded snapshot
     if (body.action === "restore" && body.data) {
       const dbDir = path.join(process.cwd(), "data", "db");
-      const contentFile = path.join(dbDir, "content.json");
       const leadsFile = path.join(dbDir, "leads.json");
-
-      if (body.data.content) {
-        await fs.promises.writeFile(
-          contentFile,
-          JSON.stringify(body.data.content, null, 2),
-          "utf8"
-        );
-      }
 
       if (body.data.leads && Array.isArray(body.data.leads)) {
         await fs.promises.writeFile(

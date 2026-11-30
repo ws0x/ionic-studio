@@ -2,12 +2,18 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 
 const SESSION_COOKIE_NAME = "ionic_admin_session";
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || "ionic-studio-secure-secret-salt-2026";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "ionic2026!";
-const ENGINEER_PASSWORD = process.env.ENGINEER_PASSWORD || "site2026!";
-const SALES_PASSWORD = process.env.SALES_PASSWORD || "sales2026!";
+// Production fails closed: no hardcoded fallbacks. Without env vars the session
+// secret is random per process and passwords are empty (login is impossible).
+// Development / tests keep convenient local defaults.
+const IS_PROD = process.env.NODE_ENV === "production";
+const SESSION_SECRET =
+  process.env.ADMIN_SESSION_SECRET ||
+  (IS_PROD ? crypto.randomBytes(32).toString("hex") : "ionic-studio-dev-only-secret");
+const devDefault = (value: string) => (IS_PROD ? "" : value);
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || devDefault("ionic2026!");
+const SALES_PASSWORD = process.env.SALES_PASSWORD || devDefault("sales2026!");
 
-export type AdminRole = "super_admin" | "admin" | "site_engineer" | "sales_rep";
+export type AdminRole = "super_admin" | "admin" | "sales_rep";
 
 export interface AdminUser {
   username: string;
@@ -32,17 +38,8 @@ export const ADMIN_USERS: Record<string, AdminUser & { getPassword: () => string
     role: "super_admin",
     title: "Executive Director",
     titleAr: "المدير التنفيذي",
-    allowedRoutes: ["/admin", "/admin/leads", "/admin/packages", "/admin/projects", "/admin/before-after", "/admin/tracker"],
+    allowedRoutes: ["/admin", "/admin/leads"],
     getPassword: () => ADMIN_PASSWORD,
-  },
-  engineer: {
-    username: "engineer",
-    name: "Tarek Mostafa (Lead Engineer)",
-    role: "site_engineer",
-    title: "Senior Site Engineer",
-    titleAr: "مهندس الموقع التنفيذي",
-    allowedRoutes: ["/admin/tracker"],
-    getPassword: () => ENGINEER_PASSWORD,
   },
   sales: {
     username: "sales",
@@ -85,7 +82,7 @@ export function parseAndVerifySessionToken(token: string): SessionData | null {
     }
 
     const role = data.role;
-    const username = data.username || (role === "site_engineer" ? "engineer" : role === "sales_rep" ? "sales" : "admin");
+    const username = data.username || (role === "sales_rep" ? "sales" : "admin");
     const name = data.name || (ADMIN_USERS[username]?.name ?? "Studio Staff");
 
     return {
@@ -143,7 +140,7 @@ export function validateUserCredentials(username?: string, password?: string): A
 
 export function createSessionToken(user?: { username?: string; name?: string; role?: AdminRole }): string {
   const role: AdminRole = user?.role || "admin";
-  const username = user?.username || (role === "site_engineer" ? "engineer" : role === "sales_rep" ? "sales" : "admin");
+  const username = user?.username || (role === "sales_rep" ? "sales" : "admin");
   const name = user?.name || (ADMIN_USERS[username]?.name ?? "Studio Staff");
 
   const payload = JSON.stringify({
@@ -171,9 +168,6 @@ export async function isAuthenticated(): Promise<boolean> {
 
 export function hasRouteAccess(role: AdminRole, route: string): boolean {
   if (role === "super_admin" || role === "admin") return true;
-  if (role === "site_engineer") {
-    return route === "/admin/tracker" || route.startsWith("/admin/tracker");
-  }
   if (role === "sales_rep") {
     return route === "/admin/leads" || route.startsWith("/admin/leads");
   }
