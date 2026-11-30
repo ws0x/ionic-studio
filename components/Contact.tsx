@@ -35,11 +35,11 @@ export function Contact() {
             <SectionHeading eyebrow={t("contact.eyebrow")} title={t("contact.title")} />
 
             <div className="mt-10 space-y-5">
-              <InfoRow label={t("contact.phone")} href={`tel:${site.phone1.replace(/\s/g, "")}`} icon="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z">
+              <InfoRow label={t("contact.call")} href={`tel:${site.phone1Tel}`} icon="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z">
                 <span dir="ltr" className="font-semibold">{site.phone1}</span>
               </InfoRow>
-              <InfoRow label={`${t("contact.phone")} 2`} href={`tel:${site.phone2.replace(/\s/g, "")}`} icon="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z">
-                <span dir="ltr" className="font-semibold">{site.phone2}</span>
+              <InfoRow label="WhatsApp" href={waLink(t("cta.whatsappDefault"))} icon="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z">
+                <span dir="ltr" className="font-semibold">{site.whatsappDisplay}</span>
               </InfoRow>
               <InfoRow label={t("contact.email")} href={`mailto:${site.email}`} icon="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M3 7a2 2 0 012-2h14a2 2 0 012 2">
                 <span className="font-semibold normal-case">{site.email}</span>
@@ -57,7 +57,7 @@ export function Contact() {
                 href={waLink(t("cta.whatsappDefault"))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary btn-mobile-lg flex-1 justify-center cursor-pointer"
+                className="btn-primary btn-mobile-lg sm:flex-1 justify-center cursor-pointer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2z" />
@@ -65,8 +65,8 @@ export function Contact() {
                 {t("contact.whatsapp")}
               </a>
               <a
-                href={`tel:${site.phone1.replace(/\s/g, "")}`}
-                className="btn-secondary btn-mobile-lg flex-1 justify-center cursor-pointer"
+                href={`tel:${site.phone1Tel}`}
+                className="btn-secondary btn-mobile-lg sm:flex-1 justify-center cursor-pointer"
               >
                 {t("contact.call")}
               </a>
@@ -91,11 +91,11 @@ export function Contact() {
               <p className="mt-2 text-sm text-paper/60">{site.tagline[locale]}</p>
               <div className="mt-6 flex gap-4">
                 <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:bg-paper/10 cursor-pointer">
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:bg-paper/10 cursor-pointer">
                   <InstagramIcon />
                 </a>
                 <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:bg-paper/10 cursor-pointer">
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:bg-paper/10 cursor-pointer">
                   <FacebookIcon />
                 </a>
               </div>

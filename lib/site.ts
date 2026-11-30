@@ -6,9 +6,10 @@ export const site = {
   },
   domain: "https://ionicdesignhouse.com",
   // Primary contact — WhatsApp format: intl no spaces no +
-  whatsapp: "201060965845",
-  phone1: "+20 106 096 5845",
-  phone2: "+20 106 048 3860",
+  whatsapp: "201060483860", // WhatsApp-only number
+  whatsappDisplay: "+20 10 60483860",
+  phone1: "+20 11 19988770", // voice calls
+  phone1Tel: "+201119988770",
   email: "info@ionicdesignhouse.com",
   address: {
     ar: "كامبس مايند هاوس B11، ديستريكت 5، مراكز، طريق السخنة، القطامية الجديدة، القاهرة",
@@ -29,7 +30,7 @@ export const site = {
   founders: {
     founder: { ar: "شريف المغالاوي", en: "Sherif El-Maghalawy" },
     coFounder: { ar: "محمد أشرف", en: "Mohamed Ashraf" },
-    coFounder2: { ar: "محمود النجار", en: "Mahmoud El-Najjar" },
+    coFounder2: { ar: "عمرو زايد", en: "Amr Zayed" },
   },
 } as const;
 

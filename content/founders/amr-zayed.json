@@ -1,0 +1,27 @@
+{
+  "slug": "amr-zayed",
+  "order": 3,
+  "name": {
+    "ar": "عمرو زايد",
+    "en": "Amr Zayed"
+  },
+  "title": {
+    "ar": "المؤسس المشارك",
+    "en": "Co-Founder"
+  },
+  "bio1": {
+    "ar": "عمرو زايد أحد مؤسسي دار أيونيك ديزاين، ويشارك في قيادة الاستوديو وصياغة رؤيته.",
+    "en": "Amr Zayed is a co-founder of Ionic Design House and helps lead the studio and shape its direction."
+  },
+  "bio2": {
+    "ar": "",
+    "en": ""
+  },
+  "quote": {
+    "ar": "",
+    "en": ""
+  },
+  "credentials": [],
+  "photo": "/images/founders/amr-zayed.png",
+  "externalPhoto": ""
+}

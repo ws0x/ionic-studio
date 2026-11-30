@@ -52,7 +52,7 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
             <p className="mt-3 text-base leading-relaxed text-platinum">{guide.prepare[locale]}</p>
           </div>
           <div className="flex flex-wrap gap-3 md:col-span-2">
-            <Link className="btn-primary" href={localizedPath("/#quote", locale)}>{arabic ? "ناقش مشروعك" : "Discuss your project"}</Link>
+            <Link className="btn-primary" href={localizedPath("/#contact", locale)}>{arabic ? "ناقش مشروعك" : "Discuss your project"}</Link>
             <Link className="btn-secondary" href={localizedPath("/projects", locale)}>{arabic ? "تصفّح المشاريع" : "Browse the portfolio"}</Link>
           </div>
         </section>

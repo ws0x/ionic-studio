@@ -88,7 +88,7 @@ export function Portfolio({
               )}
 
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                <span className="inline-block rounded-full border border-paper/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-paper backdrop-blur-sm">
+                <span className="inline-block rounded-full border border-paper/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-paper backdrop-blur-sm">
                   {p.category[locale]}
                 </span>
                 <h3 className="mt-3 text-xl font-bold text-paper">

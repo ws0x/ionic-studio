@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { Logo } from "@/components/Logo";
-import { site } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 const nav = [
   { href: "/",             key: "nav.home" },
@@ -42,7 +42,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
           {/* Brand */}
           <div>
-            <Link href={href("/")} aria-label={locale === "ar" ? "الرئيسية" : "Home"} className="group inline-flex items-center gap-3 cursor-pointer">
+            <Link href={href("/")} aria-label={locale === "ar" ? "الرئيسية" : "Home"} className="group inline-flex min-h-11 items-center gap-3 cursor-pointer">
               <Logo className="h-9" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-paper/50">
@@ -63,10 +63,10 @@ export function Footer() {
           {/* Links */}
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "روابط الموقع" : "Navigation"}</p>
-            <ul className="space-y-2.5">
+            <ul>
               {nav.map((l) => (
                 <li key={l.href}>
-                  <Link href={href(l.href)} className="text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
+                  <Link href={href(l.href)} className="flex min-h-11 items-center text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
                     {t(l.key)}
                   </Link>
                 </li>
@@ -77,16 +77,18 @@ export function Footer() {
           {/* Contact */}
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.15em] text-silver">{locale === "ar" ? "تواصل معنا" : "Contact"}</p>
-            <a href={`tel:${site.phone1.replace(/\s/g, "")}`}
-              className="block text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
+            <a href={`tel:${site.phone1Tel}`}
+              className="flex min-h-11 items-center text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
+              <span className="me-1 text-paper/55">{locale === "ar" ? "اتصال: " : "Call: "}</span>
               <span dir="ltr">{site.phone1}</span>
             </a>
-            <a href={`tel:${site.phone2.replace(/\s/g, "")}`}
-              className="mt-1.5 block text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
-              <span dir="ltr">{site.phone2}</span>
+            <a href={waLink(t("cta.whatsappDefault"))} target="_blank" rel="noopener noreferrer"
+              className="flex min-h-11 items-center text-sm text-paper/65 transition-colors hover:text-paper cursor-pointer">
+              <span className="me-1 text-paper/55">{locale === "ar" ? "واتساب: " : "WhatsApp: "}</span>
+              <span dir="ltr">{site.whatsappDisplay}</span>
             </a>
             <a href={`mailto:${site.email}`}
-              className="mt-1.5 block text-sm normal-case text-paper/65 transition-colors hover:text-paper cursor-pointer">
+              className="flex min-h-11 items-center text-sm normal-case text-paper/65 transition-colors hover:text-paper cursor-pointer">
               {site.email}
             </a>
             <p className="mt-3 text-xs text-silver">{site.address[locale]}</p>
@@ -103,7 +105,7 @@ export function Footer() {
                 href="https://www.binhakim.dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-paper/55 transition-colors hover:text-paper cursor-pointer"
+                className="group inline-flex min-h-11 items-center gap-1.5 text-paper/55 transition-colors hover:text-paper cursor-pointer"
               >
                 <span className="text-silver">
                   {locale === "ar" ? "صُمّم وطُوِّر بواسطة" : "Built by"}

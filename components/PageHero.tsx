@@ -28,7 +28,7 @@ export function PageHero({
         fetchPriority="high"
         className="object-cover opacity-50 grayscale"
       />
-      {video?.src && <BackgroundVideo video={video} />}
+      {video?.src && <BackgroundVideo video={video} controls="top" />}
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/70 to-ink/40"
       />

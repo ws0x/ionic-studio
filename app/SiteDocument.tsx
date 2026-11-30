@@ -73,7 +73,7 @@ const jsonLd = {
       logo: `${SITE}/brand/ionic-wordmark.png`,
       image: `${SITE}/opengraph-image`,
       description: site.tagline.en,
-      telephone: site.phone1,
+      telephone: site.phone1Tel,
       email: site.email,
       priceRange: "$$$$",
       areaServed: { "@type": "Country", name: "Egypt" },
@@ -86,14 +86,15 @@ const jsonLd = {
       contactPoint: [
         {
           "@type": "ContactPoint",
-          telephone: site.phone1,
-          contactType: "sales",
+          telephone: site.phone1Tel,
+          contactType: "customer service",
           availableLanguage: ["Arabic", "English"],
         },
         {
           "@type": "ContactPoint",
-          telephone: site.phone2,
-          contactType: "customer service",
+          telephone: `+${site.whatsapp}`,
+          contactType: "sales",
+          contactOption: "WhatsApp",
           availableLanguage: ["Arabic", "English"],
         },
       ],

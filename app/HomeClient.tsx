@@ -10,7 +10,6 @@ import { Services } from "@/components/Services";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
-import { Quote } from "@/components/Quote";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -40,7 +39,6 @@ export default function HomeClient({ content, locale = "en" }: { content: HomeCo
         <About />
         <FoundersTeaser founders={content.founders} />
         <Testimonials testimonials={content.testimonials} limit={3} showViewAll />
-        <Quote />
         <Contact />
       </main>
       <Footer />

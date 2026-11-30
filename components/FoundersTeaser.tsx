@@ -36,7 +36,7 @@ export function FoundersTeaser({ founders }: { founders: Founder[] }) {
               <div className="flex flex-col sm:flex-row xl:flex-col">
                 {/* Portrait */}
                 {f.image && (
-                  <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-line sm:aspect-auto sm:w-48 xl:aspect-[4/3] xl:w-full">
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-line sm:aspect-auto sm:w-48 xl:aspect-[4/3] xl:w-full">
                     <Image
                     src={f.image}
                     alt=""
@@ -55,12 +55,6 @@ export function FoundersTeaser({ founders }: { founders: Founder[] }) {
                   <h3 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
                     {f.name[locale]}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-platinum line-clamp-3">
-                    {f.bio1[locale]}
-                  </p>
-                  {f.quote[locale] && <blockquote className="mt-4 border-s-2 border-silver ps-4 text-sm italic text-ink/70">
-                    {f.quote[locale]}
-                  </blockquote>}
                 </div>
               </div>
             </Reveal>

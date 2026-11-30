@@ -51,7 +51,7 @@ describe("restored (original) UI fed by the Keystatic content", () => {
 
   it("Founders teaser and page show all three founders", () => {
     wrap(<FoundersTeaser founders={getFounders()} />);
-    expect(screen.getByText("Mahmoud El-Najjar")).toBeInTheDocument();
+    expect(screen.getByText("Amr Zayed")).toBeInTheDocument();
     render(<FoundersClient founders={getFounders()} video={getSiteMedia().foundersVideo} />);
     expect(screen.getAllByText("Mohamed Ashraf").length).toBeGreaterThan(0);
   });

@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
         <div className="text-center mb-6">
           <Link
             href="/"
-            className="inline-block text-xs uppercase tracking-widest text-amber-400 font-semibold mb-3 hover:text-amber-300 transition"
+            className="inline-block py-2 text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1 hover:text-amber-300 transition"
           >
             Ionic Design House
           </Link>
@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
         <div className="mt-8 pt-6 border-t border-stone-800/80 text-center">
           <Link
             href="/"
-            className="text-xs text-stone-400 hover:text-stone-300 transition flex items-center justify-center gap-1.5"
+            className="min-h-11 text-xs text-stone-400 hover:text-stone-300 transition flex items-center justify-center gap-1.5"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

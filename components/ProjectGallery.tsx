@@ -152,7 +152,7 @@ export function ProjectGallery({
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/10 opacity-90 transition-opacity group-hover:opacity-100" />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                   <span className="min-w-0">
-                    <span className="mb-2 inline-flex rounded-full border border-paper/35 bg-ink/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-paper backdrop-blur-sm">
+                    <span className="mb-2 inline-flex rounded-full border border-paper/35 bg-ink/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper backdrop-blur-sm">
                       {copy.concept}
                     </span>
                     <span className="block text-lg font-semibold leading-tight text-paper sm:text-xl">

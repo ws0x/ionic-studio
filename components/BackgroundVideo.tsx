@@ -13,9 +13,12 @@ import type { SiteVideo } from "@/lib/content";
 export function BackgroundVideo({
   video,
   className = "",
+  controls = "bottom",
 }: {
   video: SiteVideo;
   className?: string;
+  /** Where the play/sound buttons sit; "top" keeps them clear of page-hero titles. */
+  controls?: "bottom" | "top";
 }) {
   const { locale } = useLocale();
   const ref = useRef<HTMLVideoElement | null>(null);
@@ -95,7 +98,7 @@ export function BackgroundVideo({
         />
       )}
 
-      <div className="absolute bottom-6 end-6 z-20 flex gap-2 sm:bottom-8 sm:end-10">
+      <div className={`absolute z-20 flex gap-2 ${controls === "top" ? "end-5 top-24 sm:end-8 sm:top-28" : "bottom-6 start-5 sm:bottom-8 sm:start-8"}`}>
         <button
           type="button"
           onClick={toggle}

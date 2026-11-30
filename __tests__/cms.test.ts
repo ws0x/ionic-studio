@@ -47,15 +47,15 @@ describe("Keystatic content layer (content/*.json)", () => {
     }
   });
 
-  it("lists the founders in order and uses available portraits without displaying the stock placeholder", () => {
+  it("lists the founders in order; Sherif uses the neutral placeholder portrait", () => {
     const founders = getFounders();
     expect(founders.map((f) => f.name.en)).toEqual([
       "Sherif El-Maghalawy",
       "Mohamed Ashraf",
-      "Mahmoud El-Najjar",
+      "Amr Zayed",
     ]);
-    expect(founders[0].image).toBe("");
-    expect(founders.slice(1).every((founder) => founder.image.startsWith("/"))).toBe(true);
+    expect(founders[0].image).toBe("/images/founders/placeholder-portrait.svg");
+    expect(founders.every((founder) => founder.image.startsWith("/"))).toBe(true);
     for (const f of founders) {
       if (f.image.startsWith("/")) {
         expect(fs.existsSync(path.join(process.cwd(), "public", f.image))).toBe(true);

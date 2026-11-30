@@ -25,7 +25,7 @@ function FounderCard({ f, index }: { f: Founder; index: number }) {
     >
       {/* Portrait */}
       {f.image && (
-        <div className="relative aspect-[4/5] overflow-hidden bg-line">
+        <div className="relative aspect-[4/3] overflow-hidden bg-line sm:aspect-[4/5]">
           <Image
             src={f.image}
             alt=""

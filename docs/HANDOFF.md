@@ -125,3 +125,23 @@ and overwrite `public/brand/ionic-wordmark.png` (or change the `src` in `Logo.ts
 * **Founders page redesigned compact:** 3-column card grid (portrait, name, title, bio; "Read more" reveals 2nd paragraph and
   credentials) instead of 3 full-width alternating rows (~2.8k px page height incl. footer).
 * Checks: lint 0 errors (9 pre-existing `<img>` warnings from the original code), 43 tests, build OK.
+
+
+---
+## UPDATE 3 (latest)
+* Branch `codex/keystatic-admin-deploy` is the working/production source (master is stale at 1c75e16). Production deploy of an earlier
+  commit was done through the Vercel API (create_deployment, target production) because promote returned 422; production domains:
+  ionicdesignhouse.com, www.ionicdesignhouse.com, ionicdesignhouse.vercel.app.
+* Typography = ORIGINAL live behaviour again: `app/globals.css` uses plain `@theme` (not `@theme inline`) and the original
+  `var(--font-display/--font-body/--font-arabic)` locale rules, so headings/body render with the original (system-sans) look.
+  Do not "fix" this back to `@theme inline` (that switches to Cormorant/DM Sans).
+* Founders: Sherif El-Maghalawy (neutral placeholder `public/images/founders/placeholder-portrait.svg`), Mohamed Ashraf, **Amr Zayed**
+  (was Mahmoud El-Najjar; file/slug/image renamed to amr-zayed). Home teaser shows only portrait/title/name (no bio, no quote).
+* Phones: WhatsApp-only **+20 10 60483860** (`site.whatsapp`, `site.whatsappDisplay`), calls **+20 11 19988770** (`site.phone1`, `phone1Tel`).
+  `phone2` removed; used by Contact, Footer, JSON-LD, FloatingWhatsApp, all `waLink()` CTAs.
+* Home page no longer has the consultation form (`<Quote/>` removed from `HomeClient`); service-page CTA now points to `#contact`.
+  The form remains on Projects/Founders/Testimonials pages.
+* FloatingWhatsApp redesigned: WhatsApp-green button, soft halo (`wa-halo` keyframes in globals.css), label pill on tablet/desktop only.
+* Mobile audit (320/375, EN + AR): no horizontal overflow anywhere; fixed collapsed contact buttons (`flex-1` in a column flex), 44px tap
+  targets in footer/nav/admin login/social icons, 10px badges -> 11px, hero video controls moved so they never sit under the WhatsApp button,
+  shorter founder portraits on phones.

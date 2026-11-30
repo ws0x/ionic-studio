@@ -64,7 +64,7 @@ export function Nav() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 md:h-20">
 
         {/* Logo */}
-        <Link href={href("/")} aria-label={site.name[locale]} className="group flex items-center gap-3 cursor-pointer" onClick={() => setOpen(false)}>
+        <Link href={href("/")} aria-label={site.name[locale]} className="group flex min-h-11 items-center gap-3 cursor-pointer" onClick={() => setOpen(false)}>
           <Logo dark={scrolled} className="h-8 sm:h-9" priority />
         </Link>
 
