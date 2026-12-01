@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/avif", "image/webp"],
+    // 100 is used by the brand logo so its thin hairlines are not softened by compression.
+    qualities: [75, 100],
   },
   async headers() {
     return [
