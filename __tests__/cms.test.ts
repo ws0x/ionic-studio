@@ -47,14 +47,14 @@ describe("Keystatic content layer (content/*.json)", () => {
     }
   });
 
-  it("lists the founders in order; Sherif uses the neutral placeholder portrait", () => {
+  it("lists the founders in order; Sherif has his portrait", () => {
     const founders = getFounders();
     expect(founders.map((f) => f.name.en)).toEqual([
       "Sherif El-Maghalawy",
       "Mohamed Ashraf",
       "Amr Zayed",
     ]);
-    expect(founders[0].image).toBe("/images/founders/placeholder-portrait.svg");
+    expect(founders[0].image).toBe("/images/founders/sherif-el-maghalawy.jpg");
     expect(founders.every((founder) => founder.image.startsWith("/"))).toBe(true);
     for (const f of founders) {
       if (f.image.startsWith("/")) {

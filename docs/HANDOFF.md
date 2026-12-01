@@ -135,7 +135,7 @@ and overwrite `public/brand/ionic-wordmark.png` (or change the `src` in `Logo.ts
 * Typography = ORIGINAL live behaviour again: `app/globals.css` uses plain `@theme` (not `@theme inline`) and the original
   `var(--font-display/--font-body/--font-arabic)` locale rules, so headings/body render with the original (system-sans) look.
   Do not "fix" this back to `@theme inline` (that switches to Cormorant/DM Sans).
-* Founders: Sherif El-Maghalawy (neutral placeholder `public/images/founders/placeholder-portrait.svg`), Mohamed Ashraf, **Amr Zayed**
+* Founders: Sherif El-Maghalawy (portrait `public/images/founders/sherif-el-maghalawy.jpg`, 4:5 crop of the supplied photo), Mohamed Ashraf, **Amr Zayed**
   (was Mahmoud El-Najjar; file/slug/image renamed to amr-zayed). Home teaser shows only portrait/title/name (no bio, no quote).
 * Phones: WhatsApp-only **+20 10 60483860** (`site.whatsapp`, `site.whatsappDisplay`), calls **+20 11 19988770** (`site.phone1`, `phone1Tel`).
   `phone2` removed; used by Contact, Footer, JSON-LD, FloatingWhatsApp, all `waLink()` CTAs.
